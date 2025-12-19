@@ -1,0 +1,67 @@
+ <!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز خدمة - منارة مكة</title>
+<style>
+    body { font-family: 'Cairo', sans-serif; margin:0; padding:0; background:#f9f9f9; direction:rtl; }
+    header { background:#004aad; color:white; padding:20px 0; text-align:center; }
+    section { padding:40px 20px; max-width:600px; margin:auto; background:white; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); margin-top:40px; }
+    h2 { color:#004aad; text-align:center; margin-bottom:20px; }
+    label { display:block; margin-top:15px; margin-bottom:5px; font-weight:bold; }
+    input, select { width:100%; padding:10px; border-radius:6px; border:1px solid #ccc; }
+    .submit-btn { margin-top:20px; background:#004aad; color:white; font-weight:bold; padding:12px; width:100%; border:none; border-radius:6px; cursor:pointer; transition:0.3s; }
+    .submit-btn:hover { background:#003377; }
+    footer { text-align:center; padding:20px; margin-top:40px; color:#555; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>منارة مكة للحجز</h1>
+    <p>املأ البيانات لحجز خدمتك الآن</p>
+</header>
+
+<section>
+    <h2>نموذج الحجز</h2>
+    <form action="https://wa.me/0569253590" method="get" target="_blank" onsubmit="submitForm(event)">
+        <label for="name">الاسم:</label>
+        <input type="text" id="name" name="name" placeholder="أدخل اسمك" required>
+
+        <label for="location">الموقع:</label>
+        <input type="text" id="location" name="location" placeholder="أدخل موقعك" required>
+
+        <label for="service">نوع الخدمة:</label>
+        <select id="service" name="service" required>
+            <option value="">اختر الخدمة</option>
+            <option value="لحام خزانات">لحام خزانات</option>
+            <option value="تنظيف بالبخار">تنظيف بالبخار</option>
+            <option value="طارد طيور">طارد طيور</option>
+        </select>
+
+        <label for="phone">رقم الهاتف:</label>
+        <input type="tel" id="phone" name="phone" placeholder="أدخل رقم هاتفك" required>
+
+        <button type="submit" class="submit-btn">احجز الآن</button>
+    </form>
+</section>
+
+<footer>
+    <p>جميع الحقوق محفوظة &copy; 2025 منارة مكة للخدمات</p>
+</footer>
+
+<script>
+function submitForm(event) {
+    event.preventDefault();
+    const name = encodeURIComponent(document.getElementById('name').value);
+    const location = encodeURIComponent(document.getElementById('location').value);
+    const service = encodeURIComponent(document.getElementById('service').value);
+    const phone = encodeURIComponent(document.getElementById('phone').value);
+    const url = `https://wa.me/0569253590?text=مرحبا%20منارة%20مكة!%20أود%20حجز%20الخدمة:%0Aالاسم:%20${name}%0Aالموقع:%20${location}%0Aنوع%20الخدمة:%20${service}%0Aرقم%20الهاتف:%20${phone}`;
+    window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
